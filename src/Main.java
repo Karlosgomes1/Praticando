@@ -16,11 +16,11 @@ public class Main {
         int qtdParcelas = 10;
         boolean jaFoiPago = false;
 
-        System.out.println("Gasto: "+nome+", valor "+valor+" Reais, parcela "+ parcelaAtual+" de "+qtdParcelas+" pago: "+jaFoiPago);
+        System.out.println("Gasto: " + nome + ", valor " + valor + " Reais, parcela " + parcelaAtual + " de " + qtdParcelas + " pago: " + jaFoiPago);
 
         int faltamParcelas = qtdParcelas - parcelaAtual;
 
-        System.out.println("Faltam "+faltamParcelas+" parcelas");
+        System.out.println("Faltam " + faltamParcelas + " parcelas");
 
         /*nome do gasto
                 valor
@@ -43,7 +43,7 @@ public class Main {
         System.out.print("Quantas parcelas são? ");
         int parcelasTotal = leitor.nextInt();
 
-        System.out.println("Gasto: "+gasto+" ,valor: "+preco);
+        System.out.println("Gasto: " + gasto + " ,valor: " + preco);
         int pagamentoDeParcelas = parcelasTotal - parcelasAtuais;
 
         // se faltam parcelas for igual a 0
@@ -51,13 +51,13 @@ public class Main {
         // senão
         //     mostra "Faltam X parcelas"
 
-      if (parcelasAtuais > parcelasTotal) {
-          System.out.println("Parcela incorreta");
-      }else if (pagamentoDeParcelas ==0){
-          System.out.println("Gasto quitado");
-      }else{
-          System.out.println("Faltam "+pagamentoDeParcelas+" de "+parcelasTotal+ " parcelas");
-      }
+        if (parcelasAtuais > parcelasTotal) {
+            System.out.println("Parcela incorreta");
+        } else if (pagamentoDeParcelas == 0) {
+            System.out.println("Gasto quitado");
+        } else {
+            System.out.println("Faltam " + pagamentoDeParcelas + " de " + parcelasTotal + " parcelas");
+        }
         System.out.println("===========================");
 
         double total = 0;
@@ -65,25 +65,94 @@ public class Main {
         int cadastroDeGasto = leitor.nextInt();
 
         for (int i = 1; i <= cadastroDeGasto; i++) {
-            System.out.println("Cadastrando gasto: "+i);
+            System.out.println("Cadastrando gasto: " + i);
 
             System.out.print("Nome do gasto: ");
             String nomeDoGasto = leitor.next();
 
-            System.out.print("Gasto: ");
-             double valores = leitor.nextDouble();
+            System.out.println("Gasto: ");
+            double valores = leitor.nextDouble();
 
             total = total + valores;
             //ou total+= valores
-            System.out.println("Gasto com: "+nomeDoGasto+" "+valores+" Reais, cadastrado no item "+i);
+            System.out.println("Gasto com: " + nomeDoGasto + " " + valores + " Reais, cadastrado no item " + i);
 
         }
-        System.out.println("Total: "+ total);
+        System.out.println("Total: " + total);
 
 
+        int k = 0;
+
+        while (k <= 5) {
+
+            System.out.println(k + "Gasto cadastrado");
+            k++;
+        }
+
+        int parcela = 0;
+
+        while (parcela < 1) {
+            System.out.println("Qual a parcela a ser paga?");
+            parcela = leitor.nextInt();
+
+            if (parcela < 1) {
+                System.out.println("Digite um numero maior que 0.");
+            }
+
+        }
+
+        System.out.println("Parcela " + parcela);
+
+        int treco;
+
+        do {
+            System.out.print("Qual a parcela a ser paga? ");
+            treco = leitor.nextInt();
+        } while (parcela < 1);
+
+        System.out.println("Parcela aceita: " + treco);
+
+        int idade = 0;
+
+        do {
+            System.out.println("Qual a sua idade?");
+            idade = leitor.nextInt();
+        } while (idade < 18);
+        {
+
+        }
+
+        System.out.println("Acesso liberado!");
 
 
+        int opcao;
+        double cadastrando = 0;
+        do {
+            System.out.println("Bem vindo ao Menu de gastos");
+
+            System.out.println("=============================");
+            System.out.println("-1 Cadastrar gasto!");
+            System.out.println("-2 Cadastrar Extra");
+            System.out.println("-3 Saldo atual");
+            System.out.println("-4 Sair");
+
+            opcao = leitor.nextInt();
+            if (opcao == 1) {
+                System.out.println("Qual o valor do gasto?");
+                cadastrando = leitor.nextDouble();
+
+                System.out.println("Valor " + cadastrando + " castrado");
+            } else if (opcao == 2 || opcao == 3)
+                System.out.println("Erro");
 
 
+        } while (opcao != 4);
+        System.out.println("Menu fechado!");
+
+        {
+
+
+        }
     }
 }
+
