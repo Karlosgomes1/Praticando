@@ -151,8 +151,69 @@ public class Main {
 
         {
 
-
         }
-    }
-}
+
+
+
+        //forma 1 de trabalhar com vetores
+
+
+
+        double [] gastamos = new double[4];
+
+        gastamos [0] = 11.4;
+        gastamos [1] = 111.4;
+        gastamos [2] = 1.4;
+        gastamos [3] = 1.9;
+
+        System.out.println(gastamos[0]);
+        System.out.println(gastamos[1]);
+        System.out.println(gastamos[2]);
+        System.out.println(gastamos[3]);
+
+
+        //forma 2 de declarar vetores
+
+        double [] gastei = {10 ,50.5,60.8};
+        System.out.println(gastei[2]);
+
+        for ( int i = 0; i < gastamos.length; i++) {
+            System.out.println("Resultado: " + gastamos[i]);
+        }
+
+
+            Scanner teclado = new Scanner(System.in);
+
+            double [] precos = new double[4];
+
+
+                 double aTotal = 0;
+                for (int i =0; i < precos.length; i++) {
+                    System.out.println("Preço " + (i + 1) + ": ");
+                    precos[i] = teclado.nextDouble();
+                }
+
+                for ( int i= 0; i < precos.length; i++){
+                    System.out.println("Preço "+ precos[i] + ": ");
+                   aTotal = aTotal + precos[i];
+                   //aTotal += preco[i];
+
+                }
+        System.out.println(aTotal);
+
+
+
+
+
+                }
+            }
+
+
+
+
+
+
+
+
+
 
