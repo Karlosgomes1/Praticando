@@ -1,6 +1,14 @@
+import java.awt.*;
 import java.util.Scanner;
 
-public class Main {
+public  class  Main {
+    static void Menu() {
+        System.out.println("1 - Cadastrar gasto");
+        System.out.println("2 - Cadastrar extra");
+        System.out.println("3 - Saldo atual");
+        System.out.println("4 - Sair");
+    }
+
     static void main() {
         /*nome
         valor
@@ -9,6 +17,10 @@ public class Main {
         uma frase mostrando tudo
         quantas parcelas faltam*/
 
+        //metodos
+        Menu();
+
+        //declarações de Variaveis, String para nome, int e double para valores e boolean para verdadeiro ou falso.
 
         String nome = "Dexter";
         double valor = 77.99;
@@ -16,7 +28,7 @@ public class Main {
         int qtdParcelas = 10;
         boolean jaFoiPago = false;
 
-        System.out.println("Gasto: " + nome + ", valor " + valor + " Reais, parcela " + parcelaAtual + " de " + qtdParcelas + " pago: " + jaFoiPago);
+        System.out.println("Gasto: " + nome + " ,valor " + valor + " Reais, parcela " + parcelaAtual + " de " + qtdParcelas + " pago: " + jaFoiPago);
 
         int faltamParcelas = qtdParcelas - parcelaAtual;
 
@@ -103,68 +115,105 @@ public class Main {
 
         System.out.println("Parcela " + parcela);
 
-        int treco;
+        int idade;
 
+        System.out.print("Quantos anos voce tem? ");
         do {
-            System.out.print("Qual a parcela a ser paga? ");
-            treco = leitor.nextInt();
-        } while (parcela < 1);
-
-        System.out.println("Parcela aceita: " + treco);
-
-        int idade = 0;
-
-        do {
-            System.out.println("Qual a sua idade?");
             idade = leitor.nextInt();
         } while (idade < 18);
-        {
 
-        }
+        System.out.println("Acesso liberado: " + idade);
 
-        System.out.println("Acesso liberado!");
+        //aqui nesse laço de do while vou fazer uma liberação através de texto com equals.
 
-
-        int opcao;
-        double cadastrando = 0;
-        do {
-            System.out.println("Bem vindo ao Menu de gastos");
-
-            System.out.println("=============================");
-            System.out.println("-1 Cadastrar gasto!");
-            System.out.println("-2 Cadastrar Extra");
-            System.out.println("-3 Saldo atual");
-            System.out.println("-4 Sair");
-
-            opcao = leitor.nextInt();
-            if (opcao == 1) {
-                System.out.println("Qual o valor do gasto?");
-                cadastrando = leitor.nextDouble();
-
-                System.out.println("Valor " + cadastrando + " castrado");
-            } else if (opcao == 2 || opcao == 3)
-                System.out.println("Erro");
-
-
-        } while (opcao != 4);
-        System.out.println("Menu fechado!");
-
-        {
-
-        }
+        String Resposta;
 
 
 
+
+            int opcao;
+            double cadastrando = 0;
+            do {
+                System.out.println("Bem vindo ao Menu de gastos");
+
+                System.out.println("=============================");
+                Menu();
+
+                opcao = leitor.nextInt();
+                if (opcao == 1) {
+                    System.out.println("Qual o valor do gasto?");
+                    cadastrando = leitor.nextDouble();
+
+                    System.out.println("Valor " + cadastrando + " castrado");
+                } else if (opcao == 2 || opcao == 3)
+                    System.out.println("Erro");
+
+
+            } while (opcao != 4);
+            {
+                System.out.println("Menu fechado!");
+
+                {
+
+                }
+
+
+                //forma 1 de trabalhar com vetores
+
+
+                double[] gastamos = new double[4];
+
+                gastamos[0] = 11.4;
+                gastamos[1] = 111.4;
+                gastamos[2] = 1.4;
+                gastamos[3] = 1.9;
+
+                System.out.println(gastamos[0]);
+                System.out.println(gastamos[1]);
+                System.out.println(gastamos[2]);
+                System.out.println(gastamos[3]);
+
+
+                //forma 2 de declarar vetores
+
+                double[] gastei = {10, 50.5, 60.8};
+                System.out.println(gastei[2]);
+
+                for (int i = 0; i < gastamos.length; i++) {
+                    System.out.println("Resultado: " + gastamos[i]);
+                }
+
+
+                Scanner teclado = new Scanner(System.in);
+
+                double[] precos = new double[4];
+
+
+                double aTotal = 0;
+                for (int i = 0; i < precos.length; i++) {
+                    System.out.println("Preço " + (i + 1) + ": ");
+                    precos[i] = teclado.nextDouble();
+                }
+
+                for (int i = 0; i < precos.length; i++) {
+                    System.out.println("Preço " + precos[i] + ": ");
+                    aTotal = aTotal + precos[i];
+                    //aTotal += preco[i];
+
+                }
+                System.out.println(aTotal);
+
+
+            }
         //forma 1 de trabalhar com vetores
 
 
+        double[] gastamos = new double[4];
 
-        double [] gastamos = new double[4];
-
-        gastamos [0] = 11.4;
-        gastamos [1] = 111.4;
-        gastamos [2] = 1.4;
-        gastamos [3] = 1.9;
+        gastamos[0] = 11.4;
+        gastamos[1] = 111.4;
+        gastamos[2] = 1.4;
+        gastamos[3] = 1.9;
 
         System.out.println(gastamos[0]);
         System.out.println(gastamos[1]);
@@ -174,39 +223,36 @@ public class Main {
 
         //forma 2 de declarar vetores
 
-        double [] gastei = {10 ,50.5,60.8};
+        double[] gastei = {10, 50.5, 60.8};
         System.out.println(gastei[2]);
 
-        for ( int i = 0; i < gastamos.length; i++) {
+        for (int i = 0; i < gastamos.length; i++) {
             System.out.println("Resultado: " + gastamos[i]);
         }
 
 
-            Scanner teclado = new Scanner(System.in);
+        Scanner teclado = new Scanner(System.in);
 
-            double [] precos = new double[4];
+        double[] precos = new double[4];
 
 
-                 double aTotal = 0;
-                for (int i =0; i < precos.length; i++) {
-                    System.out.println("Preço " + (i + 1) + ": ");
-                    precos[i] = teclado.nextDouble();
-                }
+        double aTotal = 0;
+        for (int i = 0; i < precos.length; i++) {
+            System.out.println("Preço " + (i + 1) + ": ");
+            precos[i] = teclado.nextDouble();
+        }
 
-                for ( int i= 0; i < precos.length; i++){
-                    System.out.println("Preço "+ precos[i] + ": ");
-                   aTotal = aTotal + precos[i];
-                   //aTotal += preco[i];
+        for (int i = 0; i < precos.length; i++) {
+            System.out.println("Preço " + precos[i] + ": ");
+            aTotal = aTotal + precos[i];
+            //aTotal += preco[i];
 
-                }
+        }
         System.out.println(aTotal);
+        }
+    }
 
 
-
-
-
-                }
-            }
 
 
 
